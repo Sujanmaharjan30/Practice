@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    1=<button type="number" id="number1" onclick="handleSubmit(this)">1</button><br>
+    2=<button type="number" id="number2" onclick="handleSubmit(this)">2</button><br>
+    3=<button type="number" id="number3" onclick="handleSubmit(this)">3</button><br>
+    4=<button type="number" id="number4" onclick="handleSubmit(this)">4</button><br>
+    <script>
+        function handleSubmit(clickedBtn){
+            const btn1=document.getElementById("number1");
+            const btn2=document.getElementById("number2");
+            const btn3=document.getElementById("number3");
+            const btn4=document.getElementById("number4");
+            
+            btn1.style.backgroundColor="";
+            btn2.style.backgroundColor="";
+            btn3.style.backgroundColor="";
+            btn4.style.backgroundColor="";
+
+            switch (clickedBtn.id) {
+                    case "number1":
+
+                clickedBtn.style.backgroundColor = "yellow";
+
+                break;
+
+            case "number2":
+                clickedBtn.style.backgroundColor = "red";
+
+                break;
+            case "number3":
+
+                clickedBtn.style.backgroundColor = "blue";
+                break;
+                
+            case "number4":
+                clickedBtn.style.backgroundColor = "green";
+                break;
+        }
+    }
+        </script>
+</body>
+</html>

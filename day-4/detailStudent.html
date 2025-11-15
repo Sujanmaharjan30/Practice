@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Table with Filter & Map</title>
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #000000;
+        padding: 8px;
+      }
+      th {
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="text" id="searchInput" placeholder="Search by name or city" />
+    <button type="submit" id="sumbit" onclick="handleSubmit()">Submit</button>
+
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th rowspan="2">id</th>
+          <th rowspan="2">name</th>
+          <th rowspan="2">age</th>
+          <th rowspan="2">isStudent</th>
+          <th rowspan="2">skills</th>
+          <th colspan="2">Address</th>
+          <th colspan="2">score</th>
+        </tr>
+        <tr>
+          <th>city</th>
+          <th>zip</th>
+          <th>math</th>
+          <th>science</th>
+        </tr>
+      </thead>
+      <tbody id="table"></tbody>
+    </table>
+
+    <script>
+      const student = [
+        {
+          id: 1,
+          name: "Sujan Maharjan",
+          age: 25,
+          isStudent: true,
+          registeredAt: "2023-09-10",
+          skills: ["JavaScript", "Python"],
+          address: {
+            city: "Kathmandu",
+            zip: "44600",
+          },
+          score: {
+            math: 85,
+            science: 92,
+          },
+        },
+        {
+          id: 2,
+          name: "Anita Shrestha",
+          age: 23,
+          isStudent: false,
+          registeredAt: "2022-06-15",
+          skills: ["HTML", "CSS"],
+          address: {
+            city: "Lalitpur",
+            zip: "44700",
+          },
+          score: {
+            math: 72,
+            science: 78,
+          },
+        },
+        {
+          id: 3,
+          name: "Ram Thapa",
+          age: 28,
+          isStudent: false,
+          registeredAt: "2021-02-10",
+          skills: ["Java", "C++"],
+          address: {
+            city: "Pokhara",
+            zip: "33700",
+          },
+          score: {
+            math: 88,
+            science: 70,
+          },
+        },
+        {
+          id: 4,
+          name: "Sabina Lama",
+          age: 20,
+          isStudent: true,
+          registeredAt: "2024-01-01",
+          skills: ["React", "Node.js"],
+          address: {
+            city: "Bhaktapur",
+            zip: "44800",
+          },
+          score: {
+            math: 95,
+            science: 99,
+          },
+        },
+        {
+          id: 5,
+          name: "Kiran KC",
+          age: 30,
+          isStudent: false,
+          registeredAt: "2020-11-20",
+          skills: ["Python", "Django"],
+          address: {
+            city: "Chitwan",
+            zip: "44200",
+          },
+          score: {
+            math: 81,
+            science: 85,
+          },
+        },
+        {
+          id: 6,
+          name: "Meena Gurung",
+          age: 22,
+          isStudent: true,
+          registeredAt: "2023-03-05",
+          skills: ["Flutter", "Dart"],
+          address: {
+            city: "Biratnagar",
+            zip: "56600",
+          },
+          score: {
+            math: 89,
+            science: 84,
+          },
+        },
+        {
+          id: 7,
+          name: "Bikash Karki",
+          age: 27,
+          isStudent: false,
+          registeredAt: "2021-08-11",
+          skills: ["PHP", "MySQL"],
+          address: {
+            city: "Nepalgunj",
+            zip: "21900",
+          },
+          score: {
+            math: 68,
+            science: 73,
+          },
+        },
+        {
+          id: 8,
+          name: "Rita Rai",
+          age: 24,
+          isStudent: true,
+          registeredAt: "2022-10-18",
+          skills: ["Kotlin", "Android"],
+          address: {
+            city: "Dharan",
+            zip: "56700",
+          },
+          score: {
+            math: 91,
+            science: 89,
+          },
+        },
+        {
+          id: 9,
+          name: "Dinesh Adhikari",
+          age: 29,
+          isStudent: false,
+          registeredAt: "2019-12-30",
+          skills: ["Ruby", "Rails"],
+          address: {
+            city: "Butwal",
+            zip: "32900",
+          },
+          score: {
+            math: 76,
+            science: 80,
+          },
+        },
+        {
+          id: 10,
+          name: "Sunita Maharjan",
+          age: 21,
+          isStudent: true,
+          registeredAt: "2024-04-22",
+          skills: ["Go", "Rust"],
+          address: {
+            city: "Hetauda",
+            zip: "44107",
+          },
+          score: {
+            math: 93,
+            science: 95,
+          },
+        },
+      ];
+
+      function searchTable(data) {
+        const table = document.getElementById("table");
+        const rows = data
+          .map(
+            (student) => `
+          <tr>
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.isStudent}</td>
+            <td>${student.skills.join(", ")}</td>
+            <td>${student.address.city}</td>
+            <td>${student.address.zip}</td>a
+            <td>${student.score.math}</td>
+            <td>${student.score.science}</td>
+          </tr>
+        `
+          )
+          .join("");
+        table.innerHTML = rows;
+      }
+
+      
+          searchTable(student);
+        function handleSubmit() {
+          // console.log("clicked");
+              const search=document.getElementById("searchInput").value;
+        
+                const filtered = student.filter(
+                  (stu) =>
+                  stu.name.toLowerCase().includes(search) ||
+                  stu.address.city.toLowerCase().includes(search)
+                );
+                
+                searchTable(filtered);
+              }
+            
+              
+    </script>
+  </body>
+</html>

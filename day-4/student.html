@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Table with Filter & Map</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 8px;
+    }
+    th {
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <table id="studentTable">
+    <thead>
+       <tr>
+    <th rowspan="2">Full Name</th>
+    <th colspan="2">Address</th>
+    <th rowspan="2">Roll No</th>
+    <th rowspan="2">College</th>
+  </tr>
+  <tr>
+    <th>Permanent</th>
+    <th>Temporary</th>
+  </tr>
+    </thead>
+    <tbody id="tableBody">
+    
+    </tbody>
+  </table>
+  <script>
+  const details = [
+     {
+    fullname: "Sujan Maharjan",
+    permanent: "Nardevi",
+    temporary: "Baneshwor",
+    rollno: 10,
+    college: "Kathmandu Business Campus"
+  },
+  {
+    fullname: "Sunil Maharjan",
+    permanent: "Dallu",
+    temporary: "Kalanki",
+    rollno: 1,
+    college: "EIC"
+  },
+  {
+    fullname: "Rajesh Maharjan",
+    permanent: "Thankot",
+    temporary: "Koteshwor",
+    rollno: 5,
+    college: "KMC"
+  },
+  {
+    fullname: "Ujjwal Maharjan",
+    permanent: "Balaju",
+    temporary: "Thamel",
+    rollno: 7,
+    college: "Apex"
+  },
+  {
+    fullname: "Atit Maharjan",
+    permanent: "Naikap",
+    temporary: "Lagankhel",
+    rollno: 8,
+    college: "NCCS"
+  }
+    ];
+
+    const tableBody = document.getElementById("tableBody");
+
+    const filteredRows = details
+      .filter(student => student.rollno > 5)
+      .map(student => `
+        <tr>
+          <td>${student.fullname}</td>
+          <td>${student.permanent}</td>
+           <td>${student.temporary}</td>
+          <td>${student.rollno}</td>
+          <td>${student.college}</td>
+        </tr>
+      `)
+      .join(""); 
+    tableBody.innerHTML = filteredRows;  
+  </script>
+
+  </body>
+  </html>

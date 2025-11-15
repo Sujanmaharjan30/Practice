@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <label for="inputField">Enter text:</label>
+  <input type="text" id="inputField" onblur="displayText()" />
+  
+  <div id="output" class="output"></div>
+
+  <script>
+    function displayText() {
+      const inputValue = document.getElementById("inputField").value;
+      document.getElementById("output").textContent = inputValue;
+    }
+  </script>
+</body>
+</html>

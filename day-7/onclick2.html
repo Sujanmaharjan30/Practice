@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onclick Event Example</title>
+</head>
+<body>
+
+    <p id="text">Click the button to change my background color.</p>
+
+    <button onclick="changeColor()">Change Color</button>
+
+    <script>
+        function changeColor() {
+            const paragraph = document.getElementById("text");
+            paragraph.style.backgroundColor = "lightblue";
+        }
+    </script>
+
+</body>
+</html>

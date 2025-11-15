@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+        First Name: <input type="text" id="name" placeholder="Enetr your first name"><br>
+
+        Last Name: <input type="text" id="name2" placeholder="Enetr your last name"><br>
+
+        <p id="output"></p>
+
+        <button type="button" id="submit" onclick="handleSubmit()">Submit</button>
+         <button type="button" id="reset" onclick="handleReset()">Reset</button>
+
+
+    </form>
+    <script>
+
+        function handleSubmit(){
+                const first = document.getElementById("name").value;
+    const last = document.getElementById("name2").value;
+               
+     document.getElementById("output").textContent = "Successfully printed: " + first + " " + last;
+     
+            }
+          function handleReset() {
+            document.getElementById("name").value = "";
+            document.getElementById("name2").value = "";
+            document.getElementById("output").textContent = "";
+        }
+    </script>
+</body>
+</html>

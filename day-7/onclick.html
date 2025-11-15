@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="color" onchange="myfunction()">
+        <option value="green">Green</option>
+        <option value="red">Red</option>
+        <option value="orange">orange</option>
+    </select>
+    <p id="example">This text will change the color</p>
+    <script>
+        function myfunction(){
+            const x=document.getElementById("color").value;
+            // document.getElementById("example").textContent="The color is "+ x;
+            document.getElementById('example').style.backgroundColor=x;
+        }
+    </script>
+</body>
+</html>

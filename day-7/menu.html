@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="fruits" onchange="myfruits()">
+        <option value="Apple">Apple</option>
+        <option value="Banana">Banana</option>
+        <option value="Cherry">Cherry</option>
+    </select>
+    <p id="output"></p>
+    <script>
+        function myfruits(){
+            const sujan=document.getElementById("fruits").value;
+            document.getElementById("output").textContent="You selected "+ sujan;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Toggle</title>
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode {
+      background-color: #121212;
+      color: white;
+    }
+    .light-mode {
+      background-color: white;
+      color: black;
+    }
+    label {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body class="light-mode">
+  <label for="darkModeToggle">
+    <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()" />
+    Toggle Dark Mode
+  </label>
+
+  <script>
+    function toggleDarkMode() {
+      const body = document.body;
+      const isChecked = document.getElementById('darkModeToggle').checked;
+      if (isChecked) {
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+      } else {
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+      }
+    }
+  </script>
+</body>
+</html>

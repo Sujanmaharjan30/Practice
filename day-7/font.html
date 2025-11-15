@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="font" onchange="myfonts()">
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="Large">Large</option>
+    </select>
+      <p id="output"></p>  
+        <script>
+            function myfonts(){
+                const fontSize = document.getElementById("font").value;
+            const output = document.getElementById("output");
+
+           
+            if (fontSize === "small") {
+                output.style.fontSize = "12px";
+            } else if (fontSize === "medium") {
+                output.style.fontSize = "18px";
+            } else if (fontSize === "large") {
+                output.style.fontSize = "24px";
+            }
+
+            
+            output.textContent = "The font size is now " + fontSize;
+        }
+        </script>
+</body>
+</html>

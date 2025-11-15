@@ -1,0 +1,32 @@
+<!-- //Create a simple form with two input fields: “Email” and “Phone Number”, and a Submit button. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+
+        Email: <input type="text" id="email" placeholder="Enter your mail"><br>
+
+        Phone number :<input type="number" id="phone" placeholder="Enter your number"><br>
+
+        <p id="output"></p>
+
+        <button type="button" id="submit" onclick="handleSubmit()">Submit</button>
+        <script>
+            function handleSubmit(){
+                const email=document.getElementById("email").value.toUpperCase();
+                const phone=document.getElementById("phone").value;
+                
+                // document.getElementById("output").innerHTML = "Email: " + email + "<br>Phone: " + phone;
+                document.getElementById("output").innerHTML += "Email: " + email + "<br>Phone: " + phone + "<br><br>";
+
+            }
+            </script>
+        </form>
+</body>
+</html>

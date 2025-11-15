@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+            <button type="button" onclick="handleSubmit(1)">Sunday</button>
+            <button type="button" onclick="handleSubmit(2)">Monday</button>
+            <button type="button" onclick="handleSubmit(3)">Tuesday</button>
+            <button type="button" onclick="handleSubmit(4)">wednesday</button>
+            <button type="button" onclick="handleSubmit(5)">Thursday</button>
+            <button type="button" onclick="handleSubmit(6)">Friday</button>
+            <button type="button" onclick="handleSubmit(7)">Saturday</button>
+            <div id="output"></div>
+         <script>
+              function handleSubmit(clicked) {
+        let days;
+        switch (clicked) {
+            case 1:
+            days="Sunday";
+            break;
+            case 2:
+            days="Monday";
+            break;
+            case 3:
+            days="Tuesday";
+            break;
+            case 4:
+            days="Wednesday";
+            break;
+            case 5:
+            days="Thursday";
+            break;
+            case 6:
+            days="Friday";
+            break;
+            case 7:
+            days="Saturday";
+            break;
+            default:
+            days("week is only upto seven days");
+            break;
+        }
+       document.getElementById("output").innerText = "Today is " + days;
+        }
+  
+         </script>
+</body>
+</html>

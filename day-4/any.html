@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Table with Filter & Map</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 8px;
+    }
+    th {
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" id="searchInput" placeholder="Search by name or city" onkeyup="filterStudents()" />
+  
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th rowspan="2">id</th>
+        <th rowspan="2">name</th>
+        <th rowspan="2">age</th>
+        <th rowspan="2">isStudent</th>
+        <th rowspan="2">skills</th>
+        <th colspan="2">Address</th>
+        <th colspan="2">score</th>
+      </tr>
+      <tr>
+        <th>city</th>
+        <th>zip</th>
+        <th>math</th>
+        <th>science</th>
+      </tr>
+    </thead>
+    <tbody id="table"></tbody>
+  </table>
+
+  <script>
+    const student = [/* your student array as above */];
+
+    function renderTable(data) {
+      const table = document.getElementById("table");
+      const rows = data.map(student => `
+        <tr>
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+          <td>${student.age}</td>
+          <td>${student.isStudent}</td>
+          <td>${student.skills.join(", ")}</td>
+          <td>${student.address.city}</td>
+          <td>${student.address.zip}</td>
+          <td>${student.score.math}</td>
+          <td>${student.score.science}</td>
+        </tr>
+      `)
+      .join("");
+      table.innerHTML = rows;
+    }
+
+    // Initial render - show all students
+    renderTable(student);
+
+    function filterStudents() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+
+      const filtered = student.filter(stu =>
+        stu.name.toLowerCase().includes(search) ||
+        stu.address.city.toLowerCase().includes(search)
+      );
+
+      renderTable(filtered);
+    }
+  </script>
+</body>
+</html>
